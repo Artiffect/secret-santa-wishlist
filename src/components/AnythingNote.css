@@ -1,0 +1,80 @@
+.note-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(4, 12, 12, 0.6);
+  backdrop-filter: blur(6px) saturate(0.8);
+}
+
+/* 손으로 쓴 쪽지처럼: 살짝 기운 종이 카드, 위에 하트 봉인 */
+.note-pop__card {
+  position: relative;
+  width: min(360px, 100%);
+  padding: 2.5rem 1.75rem 1.75rem;
+  border-radius: 16px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(106, 98, 83, 0.09) 31px 32px),
+    var(--paper);
+  color: var(--ink);
+  text-align: center;
+  box-shadow:
+    0 40px 80px -30px rgba(0, 0, 0, 0.8),
+    0 12px 24px -12px rgba(0, 0, 0, 0.4);
+}
+
+.note-pop__seal {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  border-radius: 50%;
+  background: var(--cranberry);
+  color: #f7d9dc;
+  box-shadow:
+    0 0 0 3px rgba(142, 31, 44, 0.25),
+    0 6px 12px -4px rgba(0, 0, 0, 0.45);
+}
+
+.note-pop__title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+:root[lang='ko'] .note-pop__title {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.note-pop__body {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+
+.note-pop__sign {
+  margin: 1rem 0 1.5rem;
+  color: var(--ink-muted);
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+:root[lang='ko'] .note-pop__sign {
+  font-style: normal;
+}
+
+.note-pop__button {
+  min-width: 9rem;
+}

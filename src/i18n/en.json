@@ -1,0 +1,108 @@
+{
+  "lang": {
+    "label": "Language"
+  },
+  "header": {
+    "title": "My",
+    "titleAccent": "Wishlist",
+    "subtitle": "Any one of these three would make my Christmas. Open a box to see what's inside."
+  },
+  "info": {
+    "event": "Exchange",
+    "eventValue": "Secret Santa 2026",
+    "budget": "Budget",
+    "budgetValue": "CA$50–60",
+    "sizes": "Sizes",
+    "sizesValue": "Top XL · Bottom L (XL for a relaxed fit)"
+  },
+  "actions": {
+    "surprise": "Surprise me",
+    "copy": "Copy list",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy — try again",
+    "rewrap": "Wrap them back up"
+  },
+  "box": {
+    "hint": "Tap a box to unwrap it. The lights and the star respond too.",
+    "label": "Gift {n}",
+    "ariaOpen": "Open gift {n}"
+  },
+  "item": {
+    "shop": "Amazon.ca",
+    "close": "Close",
+    "pickNote": "Just pick one — no need to get all three!",
+    "sampleNote": "Just for reference. Something like this would be great",
+    "sale": "Sale",
+    "saleNote": "If the sale ends and the price goes up, skip this one",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "anyStore": "Buy it anywhere you like"
+  },
+  "items": {
+    "pajamas": {
+      "name": "Pajamas",
+      "short": "Pajamas",
+      "facts": [
+        {
+          "label": "Size",
+          "value": "XL"
+        },
+        {
+          "label": "Fabric",
+          "value": "Flannel or cotton"
+        }
+      ]
+    },
+    "comfy": {
+      "name": "Hoodie, Crewneck or Long Sleeve Tee",
+      "short": "Comfy top",
+      "facts": [
+        {
+          "label": "Size",
+          "value": "XL"
+        },
+        {
+          "label": "Brand",
+          "value": "Any brand is fine"
+        }
+      ],
+      "links": {
+        "hoodie": "Hoodie",
+        "crewneck": "Crewneck",
+        "longsleeve": "Long sleeve tee"
+      }
+    },
+    "powerbank": {
+      "name": "Anker Nano Power Bank",
+      "short": "Power bank",
+      "facts": [
+        {
+          "label": "Model",
+          "value": "Anker Nano 5,000mAh · Qi2 15W"
+        },
+        {
+          "label": "Tip",
+          "value": "Even better if it's on sale!"
+        }
+      ],
+      "links": {
+        "main": "Power bank"
+      }
+    }
+  },
+  "anything": {
+    "title": "One more thing…",
+    "body": "Honestly, any gift is perfect. If something comes to mind that you'd like to give me, go for it!",
+    "sign": "Thank you, and Merry Christmas 🎄",
+    "ok": "Got it"
+  },
+  "tree": {
+    "star": "Ho ho ho!"
+  },
+  "copyText": {
+    "title": "🎁 My Secret Santa Wishlist",
+    "pickOne": "Any ONE of these:",
+    "anything": "Honestly, any gift is perfect. If something comes to mind that you'd like to give me, go for it!"
+  },
+  "footer": "Thank you, and Merry Christmas."
+}

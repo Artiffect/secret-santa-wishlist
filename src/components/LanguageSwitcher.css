@@ -1,0 +1,36 @@
+.lang {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.lang__btn {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--cream-muted);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.lang__btn:hover,
+.lang__btn[aria-pressed='true'] {
+  color: var(--cream);
+}
+
+.lang__underline {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 8px;
+  left: 0.65rem;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--gold);
+}

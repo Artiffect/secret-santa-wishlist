@@ -1,0 +1,54 @@
+.lights {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  pointer-events: none;
+}
+
+.lights__svg {
+  display: block;
+  overflow: visible;
+}
+
+/* 꼰 전선: 어두운 심 위에 끊긴 밝은 결을 얹어 두 가닥이 꼬인 것처럼 */
+.lights__wire {
+  fill: none;
+  stroke: #1a2c25;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.lights__wire-twist {
+  fill: none;
+  stroke: #4f6a5c;
+  stroke-width: 1.1;
+  stroke-dasharray: 2.6 3.2;
+  stroke-linecap: round;
+}
+
+.lights__hook {
+  fill: none;
+  stroke: #8d7a52;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.bulb {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.bulb__glow {
+  pointer-events: none;
+  animation: bulb-glow 3.2s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.41s);
+}
+
+@keyframes bulb-glow {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+  }
+}

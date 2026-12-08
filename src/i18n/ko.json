@@ -1,0 +1,108 @@
+{
+  "lang": {
+    "label": "언어"
+  },
+  "header": {
+    "title": "나의",
+    "titleAccent": "위시리스트",
+    "subtitle": "셋 중 아무거나 하나면 충분해요. 상자를 열어 확인해 보세요."
+  },
+  "info": {
+    "event": "모임",
+    "eventValue": "Secret Santa 2026",
+    "budget": "예산",
+    "budgetValue": "CA$50–60",
+    "sizes": "사이즈",
+    "sizesValue": "상의 XL · 하의 L (여유 핏은 XL)"
+  },
+  "actions": {
+    "surprise": "랜덤으로 열기",
+    "copy": "리스트 복사",
+    "copied": "복사했어요",
+    "copyFailed": "복사하지 못했어요. 다시 눌러 주세요",
+    "rewrap": "다시 포장하기"
+  },
+  "box": {
+    "hint": "상자를 눌러 열어 보세요. 전구와 별도 반응해요.",
+    "label": "선물 {n}",
+    "ariaOpen": "선물 {n} 열기"
+  },
+  "item": {
+    "shop": "Amazon.ca",
+    "close": "닫기",
+    "pickNote": "하나만 골라 주세요. 셋 다 살 필요 없어요!",
+    "sampleNote": "예시 사진이에요. 이런 느낌이면 좋아요",
+    "sale": "세일",
+    "saleNote": "세일이 끝나 가격이 오르면 이건 빼 주세요",
+    "prevPhoto": "이전 사진",
+    "nextPhoto": "다음 사진",
+    "anyStore": "어디서 사도 괜찮아요"
+  },
+  "items": {
+    "pajamas": {
+      "name": "잠옷",
+      "short": "잠옷",
+      "facts": [
+        {
+          "label": "사이즈",
+          "value": "XL"
+        },
+        {
+          "label": "소재",
+          "value": "플란넬 또는 면"
+        }
+      ]
+    },
+    "comfy": {
+      "name": "후드티, 맨투맨 또는 긴팔 티",
+      "short": "편한 상의",
+      "facts": [
+        {
+          "label": "사이즈",
+          "value": "XL"
+        },
+        {
+          "label": "브랜드",
+          "value": "아무 브랜드나 상관없어요"
+        }
+      ],
+      "links": {
+        "hoodie": "후드티",
+        "crewneck": "맨투맨",
+        "longsleeve": "긴팔 티"
+      }
+    },
+    "powerbank": {
+      "name": "Anker Nano 보조배터리",
+      "short": "보조배터리",
+      "facts": [
+        {
+          "label": "모델",
+          "value": "Anker Nano 5,000mAh · Qi2 15W"
+        },
+        {
+          "label": "팁",
+          "value": "세일 중이면 더 좋아요!"
+        }
+      ],
+      "links": {
+        "main": "보조배터리"
+      }
+    }
+  },
+  "anything": {
+    "title": "사실은요,",
+    "body": "어떤 선물이든 정말 다 괜찮아요. 저한테 주고 싶은 게 생각나면 아무거나 부탁드려요!",
+    "sign": "고마워요, 메리 크리스마스 🎄",
+    "ok": "알겠어요"
+  },
+  "tree": {
+    "star": "호호호!"
+  },
+  "copyText": {
+    "title": "🎁 나의 시크릿 산타 위시리스트",
+    "pickOne": "아래 중 아무거나 하나:",
+    "anything": "어떤 선물이든 정말 다 괜찮아요. 저한테 주고 싶은 게 생각나면 아무거나 부탁드려요!"
+  },
+  "footer": "고마워요, 메리 크리스마스."
+}

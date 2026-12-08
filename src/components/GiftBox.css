@@ -1,0 +1,158 @@
+.gift-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.gift {
+  /* --sw, --sh는 상자 그림 전체 크기(GiftBox.jsx에서 계산), --s는 화면 크기에 따른 배율 */
+  position: relative;
+  width: calc(var(--sw) * var(--s, 1) * 1px);
+  height: calc(var(--sh) * var(--s, 1) * 1px);
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift__art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transition: filter 0.2s;
+}
+
+.gift__art--back {
+  z-index: 1;
+}
+
+.gift__art--body {
+  z-index: 3;
+}
+
+.gift__art--lid {
+  z-index: 4;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+  transition:
+    filter 0.2s,
+    z-index 0s;
+}
+
+/* 열리면 뚜껑이 위로 들린 뒤 상자 뒤쪽으로 넘어간다 */
+.gift.is-open .gift__art--lid {
+  z-index: 0;
+  transition:
+    filter 0.2s,
+    z-index 0s 0.5s;
+}
+
+.gift__lid-shadow {
+  transition: opacity 0.3s 0.3s;
+}
+
+.gift.is-open .gift__lid-shadow {
+  opacity: 0;
+}
+
+/* 열린 상자 안에서 새어 나오는 빛 */
+.gift__glow {
+  position: absolute;
+  right: -20%;
+  left: -20%;
+  z-index: 0;
+  height: 120%;
+  background: radial-gradient(closest-side at 50% 100%, rgba(255, 222, 150, 0.7), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s;
+}
+
+.gift.is-open .gift__glow {
+  opacity: 1;
+}
+
+.gift__peek {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: calc(56px * var(--s, 1));
+  height: calc(56px * var(--s, 1));
+  margin-left: calc(-28px * var(--s, 1));
+  color: #fbeec9;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+  opacity: 0;
+}
+
+.gift__peek svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 「Surprise me」로 돌아가는 스포트라이트: 상자 위로 빛이 내려온다 */
+.gift.is-spotlit .gift__glow {
+  opacity: 0.85;
+  transition-delay: 0s;
+  transition-duration: 0.12s;
+}
+
+.gift.is-spotlit .gift__art--body,
+.gift.is-spotlit .gift__art--lid {
+  filter: brightness(1.18);
+}
+
+/* 이름표: 구멍 뚫린 종이 태그 */
+.gift-tag {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-height: 1.75rem;
+  padding: 0.2rem 0.85rem 0.2rem 1.25rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.2;
+  white-space: nowrap;
+  clip-path: polygon(0.6rem 0, 100% 0, 100% 100%, 0.6rem 100%, 0 50%);
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+  transform: rotate(-3deg);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 태그 구멍 */
+.gift-tag::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0.55rem;
+  width: 0.3rem;
+  height: 0.3rem;
+  margin-top: -0.15rem;
+  border-radius: 50%;
+  background: #6e6656;
+}
+
+.gift-slot:nth-child(even) .gift-tag {
+  transform: rotate(2.5deg);
+}
+
+@media (hover: hover) {
+  .gift-slot:hover .gift-tag {
+    transform: rotate(0deg) translateY(-2px);
+  }
+}
+
+:root[lang='ko'] .gift-tag {
+  font-style: normal;
+  font-weight: 700;
+}

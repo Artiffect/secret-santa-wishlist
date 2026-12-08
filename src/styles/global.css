@@ -1,0 +1,180 @@
+:root {
+  /* 한밤의 남색 하늘과 상록수 */
+  --night: #05070f;
+  --pine: #1e4535;
+  /* 금박, 크랜베리 */
+  --gold: #d4b26a;
+  --gold-bright: #e3c582;
+  --cranberry: #8e1f2c;
+  /* 어두운 바탕 위 글자 */
+  --cream: #f3ead8;
+  --cream-muted: rgba(243, 234, 216, 0.68);
+  --hairline: rgba(243, 234, 216, 0.16);
+  /* 종이(카드·태그) */
+  --paper: #f5efe3;
+  --paper-2: #ebe2cf;
+  --paper-line: #ddd2bc;
+  --ink: #1d1b17;
+  --ink-muted: #6a6253;
+
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
+  scrollbar-color: rgba(212, 178, 106, 0.45) transparent;
+}
+
+/* Fraunces에는 한글이 없어서 한국어일 때 제목은 Gowun Batang */
+:root[lang='ko'] {
+  --font-display: 'Gowun Batang', 'Fraunces Variable', serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--night);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  caret-color: var(--gold);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 밤하늘: 스크롤해도 고정 (iOS는 background-attachment: fixed를 무시해서 별도 층으로) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(110% 70% at 72% 0%, #16213f 0%, transparent 62%),
+    radial-gradient(90% 60% at 0% 100%, #0d1530 0%, transparent 70%),
+    linear-gradient(180deg, var(--night) 0%, #070b18 55%, #0a1022 100%);
+  pointer-events: none;
+}
+
+/* 종이처럼 아주 옅은 결 */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  opacity: 0.06;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+button,
+a {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* 버튼 공통 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 48px;
+  padding: 0 1.4em;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: var(--cream);
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out),
+    box-shadow 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  cursor: progress;
+}
+
+.btn--gold {
+  background: var(--gold);
+  color: var(--ink);
+  box-shadow: 0 14px 28px -14px rgba(212, 178, 106, 0.7);
+}
+
+.btn--outline {
+  border-color: rgba(243, 234, 216, 0.32);
+}
+
+.btn--outline[data-status='copied'] {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.btn--icon {
+  width: 48px;
+  padding: 0;
+}
+
+@media (hover: hover) {
+  .btn--gold:hover:not(:disabled) {
+    background: var(--gold-bright);
+    box-shadow: 0 18px 32px -14px rgba(212, 178, 106, 0.85);
+    transform: translateY(-1px);
+  }
+
+  .btn--outline:hover {
+    border-color: rgba(243, 234, 216, 0.7);
+    background: rgba(243, 234, 216, 0.06);
+  }
+}
+
+.is-spinning {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

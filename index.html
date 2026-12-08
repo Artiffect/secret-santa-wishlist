@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070f" />
+    <title>🎁 My Secret Santa Wishlist</title>
+    <meta name="description" content="Pick any one of three gifts — budget CA$50–60." />
+
+    <!-- 채팅방에 링크를 붙였을 때 뜨는 미리보기 -->
+    <meta property="og:title" content="🎁 My Secret Santa Wishlist" />
+    <meta property="og:description" content="Open a gift box to see what I'd love this year! Budget CA$50–60." />
+    <meta property="og:type" content="website" />
+
+    <!-- 저장된 언어를 첫 화면부터 적용 (폰트 깜빡임 방지) -->
+    <script>
+      try {
+        var l = localStorage.getItem('secret-santa-lang');
+        if (['en', 'es', 'ko'].indexOf(l) > -1) document.documentElement.lang = l;
+      } catch (e) {}
+    </script>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
+
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

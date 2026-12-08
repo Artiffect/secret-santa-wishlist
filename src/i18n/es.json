@@ -1,0 +1,108 @@
+{
+  "lang": {
+    "label": "Idioma"
+  },
+  "header": {
+    "title": "Mi lista de",
+    "titleAccent": "deseos",
+    "subtitle": "Con cualquiera de estos tres me alegras la Navidad. Abre una caja para ver qué hay dentro."
+  },
+  "info": {
+    "event": "Intercambio",
+    "eventValue": "Amigo secreto 2026",
+    "budget": "Presupuesto",
+    "budgetValue": "CA$50–60",
+    "sizes": "Tallas",
+    "sizesValue": "Arriba XL · Abajo L (XL si es holgado)"
+  },
+  "actions": {
+    "surprise": "Sorpréndeme",
+    "copy": "Copiar lista",
+    "copied": "Copiado",
+    "copyFailed": "No se pudo copiar, inténtalo de nuevo",
+    "rewrap": "Volver a envolver"
+  },
+  "box": {
+    "hint": "Toca una caja para abrirla. Las luces y la estrella también reaccionan.",
+    "label": "Regalo {n}",
+    "ariaOpen": "Abrir regalo {n}"
+  },
+  "item": {
+    "shop": "Amazon.ca",
+    "close": "Cerrar",
+    "pickNote": "Elige solo uno, ¡no hace falta comprar los tres!",
+    "sampleNote": "Solo como referencia. Algo así sería perfecto",
+    "sale": "Oferta",
+    "saleNote": "Si se acaba la oferta y sube el precio, descarta esta",
+    "prevPhoto": "Foto anterior",
+    "nextPhoto": "Foto siguiente",
+    "anyStore": "Cómprala donde quieras"
+  },
+  "items": {
+    "pajamas": {
+      "name": "Pijama",
+      "short": "Pijama",
+      "facts": [
+        {
+          "label": "Talla",
+          "value": "XL"
+        },
+        {
+          "label": "Tela",
+          "value": "Franela o algodón"
+        }
+      ]
+    },
+    "comfy": {
+      "name": "Sudadera, suéter o camiseta de manga larga",
+      "short": "Ropa cómoda",
+      "facts": [
+        {
+          "label": "Talla",
+          "value": "XL"
+        },
+        {
+          "label": "Marca",
+          "value": "Cualquier marca está bien"
+        }
+      ],
+      "links": {
+        "hoodie": "Sudadera",
+        "crewneck": "Suéter",
+        "longsleeve": "Camiseta manga larga"
+      }
+    },
+    "powerbank": {
+      "name": "Batería portátil Anker Nano",
+      "short": "Batería",
+      "facts": [
+        {
+          "label": "Modelo",
+          "value": "Anker Nano 5,000mAh · Qi2 15W"
+        },
+        {
+          "label": "Consejo",
+          "value": "¡Mejor si está en oferta!"
+        }
+      ],
+      "links": {
+        "main": "Batería"
+      }
+    }
+  },
+  "anything": {
+    "title": "Una cosa más…",
+    "body": "La verdad, cualquier regalo me encanta. Si se te ocurre algo que quieras darme, ¡adelante!",
+    "sign": "Gracias y feliz Navidad 🎄",
+    "ok": "Entendido"
+  },
+  "tree": {
+    "star": "¡Jo, jo, jo!"
+  },
+  "copyText": {
+    "title": "🎁 Mi lista de deseos (Amigo secreto)",
+    "pickOne": "Cualquiera de estos (solo UNO):",
+    "anything": "La verdad, cualquier regalo me encanta. Si se te ocurre algo que quieras darme, ¡adelante!"
+  },
+  "footer": "Gracias, y feliz Navidad."
+}

@@ -1,0 +1,358 @@
+/* ───────── 공통 (휴대폰 세로 기준에서 시작) ───────── */
+.page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 50px);
+  padding: 0 1.25rem;
+  /* 날아간 뚜껑·말풍선이 화면 밖으로 나가도 가로 스크롤이 생기지 않게 */
+  overflow-x: clip;
+}
+
+.topbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.layout {
+  /* 트리 크기와 상자 배율(--s)은 화면별로 아래 미디어 쿼리에서 바꾼다 */
+  --tree-size: min(340px, 64vw, 50svh);
+  --s: 0.9;
+
+  flex: 1;
+  display: grid;
+  grid-template-areas:
+    'hero'
+    'scene'
+    'controls';
+  align-content: start;
+  justify-items: center;
+  gap: 2rem;
+  width: min(100%, 720px);
+  margin: 0 auto;
+}
+
+.hero {
+  grid-area: hero;
+  width: 100%;
+  text-align: center;
+}
+
+.hero__title {
+  margin: 0 0 0.35em;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7.2vw, 6rem);
+  font-optical-sizing: auto;
+  font-weight: 350;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.hero__title em {
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 300;
+}
+
+:root[lang='ko'] .hero__title {
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  /* 한국어는 낱말 중간("위 / 시리스트")에서 줄이 바뀌지 않게 띄어쓰기에서만 나눈다 */
+  word-break: keep-all;
+}
+
+:root[lang='ko'] .hero__title em {
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hero__subtitle {
+  max-width: 34ch;
+  margin: 0 auto;
+  color: var(--cream-muted);
+  font-size: 1.1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* 모임·예산·사이즈: 가는 선으로 나눈 정보 표 */
+.details {
+  width: min(100%, 26rem);
+  margin: 1.75rem auto 0;
+  border-top: 1px solid var(--hairline);
+  text-align: left;
+}
+
+.details__row {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.details dt {
+  color: var(--cream-muted);
+  font-size: 0.85rem;
+}
+
+.details dd {
+  margin: 0;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.scene {
+  grid-area: scene;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.scene .tree-wrap {
+  z-index: 1;
+  width: var(--tree-size);
+}
+
+.gifts {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.75rem, 4vw, 2.25rem);
+  margin-top: calc(-78px * var(--s));
+}
+
+.gifts.is-rolling {
+  pointer-events: none;
+}
+
+/* 눈 바닥: 상자 뒤 지평선부터 이름표 아래까지 한 장으로 깔린다 */
+.ground {
+  /* 눈밭 < 트리 < 상자 순서로 겹친다: 화면이 낮아 눈밭이 트리 밑단까지 올라와도 트리를 덮지 않게 */
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: min(860px, 100%);
+  height: calc(150px + 60px * var(--s));
+  margin-top: calc(-118px - 60px * var(--s));
+  /* 가장자리를 타원으로 흐려서, 트리 불빛이 비춘 둥근 눈밭처럼.
+     타원 아래 끝이 상자(98%)보다 안쪽에서 끝나야 밑변이 잘려 보이지 않는다 */
+  mask-image: radial-gradient(ellipse 50% 54% at 50% 44%, #000 56%, transparent 100%);
+}
+
+.controls {
+  grid-area: controls;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hint {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--cream-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.footer {
+  padding: 3rem 0 2rem;
+  color: var(--cream-muted);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
+  text-align: center;
+}
+
+:root[lang='ko'] .footer {
+  font-style: normal;
+}
+
+/* ───────── 휴대폰 세로 (~639px) ───────── */
+@media (max-width: 639px) {
+  /* 상자 줄이 화면 폭을 거의 다 쓰니 눈밭은 화면보다 넓게 펴서 양 끝 상자도 눈 위에 놓이게 */
+  .ground {
+    width: 140%;
+  }
+
+  .page {
+    /* 아래 고정 버튼 막대만큼 비워 둔다 */
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+
+  .layout {
+    --s: 0.56;
+    --tree-size: min(260px, 66vw, 44svh);
+
+    gap: 1.5rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1rem;
+  }
+
+  /* 엄지로 누르기 쉬운 하단 고정 버튼 막대 */
+  .actions {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--hairline);
+    background: rgba(6, 9, 20, 0.9);
+    backdrop-filter: blur(12px);
+  }
+
+  .actions .btn {
+    flex: 1;
+    padding: 0 0.75em;
+    font-size: 0.92rem;
+  }
+
+  .actions .btn--icon {
+    flex: 0 0 48px;
+  }
+}
+
+/* ───────── 태블릿 (640~1023px) ───────── */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .layout {
+    --s: 0.76;
+    --tree-size: min(360px, 52svh);
+  }
+}
+
+/* ───────── 컴퓨터, 휴대폰 가로: 두 칸 배치 ───────── */
+@media (min-width: 1024px), (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      'hero scene'
+      'controls scene';
+    align-content: center;
+    align-items: center;
+    justify-items: start;
+    column-gap: clamp(2rem, 6vw, 6rem);
+    row-gap: 2rem;
+    width: min(100%, 1200px);
+  }
+
+  .hero {
+    align-self: end;
+    text-align: left;
+  }
+
+  .hero__subtitle {
+    margin: 0;
+  }
+
+  .details {
+    margin-left: 0;
+  }
+
+  .controls {
+    align-self: start;
+    align-items: flex-start;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
+
+  .hint {
+    text-align: left;
+  }
+
+  .scene {
+    justify-self: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    /* 상자는 트리 폭의 1/3 남짓: 트리 아래 놓인 선물 크기로 보이게.
+       트리 그림이 세로로 길어(694×999) 폭을 줄여야 첫 화면에 이름표까지 들어온다 */
+    --s: 0.8;
+    --tree-size: min(320px, 44svh);
+  }
+}
+
+/* 휴대폰 가로: 높이가 낮으니 전부 작게 */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  /* 언어 버튼은 줄을 차지하지 않게 오른쪽 위에 띄운다 */
+  .topbar {
+    position: absolute;
+    top: 0;
+    right: 1rem;
+  }
+
+  .layout {
+    --s: 0.5;
+    --tree-size: min(180px, 42svh);
+
+    row-gap: 0.75rem;
+    padding-top: 0.5rem;
+  }
+
+  .hero__title {
+    font-size: 2.4rem;
+  }
+
+  .hero__subtitle {
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .details {
+    margin-top: 0.75rem;
+  }
+
+  .details__row {
+    padding: 0.35rem 0;
+  }
+
+  .details dt,
+  .details dd,
+  .hint {
+    font-size: 0.8rem;
+  }
+
+  .actions .btn {
+    min-height: 40px;
+    font-size: 0.88rem;
+  }
+
+  .actions .btn--icon {
+    width: 40px;
+  }
+
+  .gift-tag {
+    min-height: 1.4rem;
+    font-size: 0.75rem;
+  }
+
+  .footer {
+    padding: 0.75rem 0;
+  }
+}
