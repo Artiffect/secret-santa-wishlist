@@ -4,6 +4,7 @@ import { useI18n } from '../i18n/LanguageContext.jsx';
 import { buildListText } from '../lib/listText.js';
 import { copyToClipboard } from '../lib/clipboard.js';
 import { burst } from './Confetti.jsx';
+import { playCopy } from '../lib/sound.js';
 
 const LABEL_KEYS = { idle: 'actions.copy', copied: 'actions.copied', failed: 'actions.copyFailed' };
 const ICONS = { idle: Copy, copied: Check, failed: AlertCircle };
@@ -20,6 +21,7 @@ export default function CopyButton() {
     try {
       await copyToClipboard(buildListText(t));
       setStatus('copied');
+      playCopy();
       burst(rect.left + rect.width / 2, rect.top, { count: 24, power: 0.55 });
     } catch {
       setStatus('failed');

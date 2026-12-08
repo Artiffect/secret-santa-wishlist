@@ -2,6 +2,10 @@
   "lang": {
     "label": "Idioma"
   },
+  "sound": {
+    "mute": "Silenciar",
+    "unmute": "Activar sonido"
+  },
   "header": {
     "title": "Mi lista de",
     "titleAccent": "deseos",

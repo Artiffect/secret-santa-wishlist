@@ -12,6 +12,8 @@ import GiftBox from './components/GiftBox.jsx';
 import ItemReveal from './components/ItemReveal.jsx';
 import CopyButton from './components/CopyButton.jsx';
 import AnythingNote from './components/AnythingNote.jsx';
+import SoundToggle from './components/SoundToggle.jsx';
+import { installSoundUnlock, playChime, playJingle, playPop, playTick } from './lib/sound.js';
 import './App.css';
 
 const LID_POP_DELAY = 300; // 뚜껑이 날아가는 시점(ms): 이때 박 조각을 터뜨린다
@@ -42,6 +44,7 @@ export default function App() {
   }, [opened]);
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  useEffect(() => installSoundUnlock(), []);
 
   const later = useCallback((fn, ms) => {
     timers.current.push(setTimeout(fn, ms));
@@ -57,7 +60,10 @@ export default function App() {
       later(() => {
         const rect = boxRefs.current[index]?.getBoundingClientRect();
         if (rect) burst(rect.left + rect.width / 2, rect.top + rect.height * 0.35);
+        playPop();
+        playJingle();
       }, LID_POP_DELAY);
+      later(playChime, LID_POP_DELAY + 180);
       later(() => setActiveIndex(index), REVEAL_DELAY);
     },
     [later],
@@ -89,7 +95,10 @@ export default function App() {
     let elapsed = 0;
     for (let s = 0; s <= steps; s++) {
       elapsed += 60 + s * s * 1.6;
-      later(() => setSpotlight(s % WISHLIST.length), elapsed);
+      later(() => {
+        setSpotlight(s % WISHLIST.length);
+        playTick();
+      }, elapsed);
     }
     later(() => {
       setSpotlight(null);
@@ -111,6 +120,7 @@ export default function App() {
 
       <div className="page">
         <div className="topbar">
+          <SoundToggle />
           <LanguageSwitcher />
         </div>
 

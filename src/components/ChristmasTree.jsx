@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useAnimate } from 'motion/react';
 import { useI18n } from '../i18n/LanguageContext.jsx';
 import { burst } from './Confetti.jsx';
 import { LIGHT_COLORS } from '../data/lightColors.js';
+import { playLight, playStar } from '../lib/sound.js';
 import treeArt from '../assets/christmas-tree.webp';
 import './ChristmasTree.css';
 
@@ -75,11 +76,13 @@ export default function ChristmasTree() {
   };
 
   const onLight = (index) => {
+    playLight((colors[index] + 1) % LIGHT_COLORS.length);
     setColors((prev) => prev.map((c, i) => (i === index ? (c + 1) % LIGHT_COLORS.length : c)));
     wave(LIGHTS[index]);
   };
 
   const onStar = (e) => {
+    playStar();
     setSpins((s) => s + 1);
     setBubble(true);
     clearTimeout(bubbleTimer.current);

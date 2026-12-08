@@ -34,3 +34,27 @@
   border-radius: 1px;
   background: var(--gold);
 }
+
+/* 소리 켜기·끄기: 언어 버튼 왼쪽, 같은 톤의 아이콘 버튼 */
+.sound-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 0.25rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--cream-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.sound-toggle:hover,
+.sound-toggle[aria-pressed='true'] {
+  color: var(--cream);
+}
+
+.sound-toggle[aria-pressed='false'] {
+  color: rgba(243, 234, 216, 0.4);
+}

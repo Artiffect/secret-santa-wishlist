@@ -2,6 +2,10 @@
   "lang": {
     "label": "Language"
   },
+  "sound": {
+    "mute": "Mute sound",
+    "unmute": "Turn sound on"
+  },
   "header": {
     "title": "My",
     "titleAccent": "Wishlist",

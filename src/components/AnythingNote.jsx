@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Heart } from 'lucide-react';
 import { useI18n } from '../i18n/LanguageContext.jsx';
+import { playNoteMelody } from '../lib/sound.js';
 import './AnythingNote.css';
 
 const EASE_OUT = [0.16, 1, 0.3, 1];
@@ -14,6 +15,7 @@ export default function AnythingNote({ open, onClose }) {
   useEffect(() => {
     if (!open) return undefined;
     const prevFocus = document.activeElement;
+    playNoteMelody();
     buttonRef.current?.focus();
     const onKeyDown = (e) => {
       if (e.key === 'Escape' || e.key === 'Tab') {

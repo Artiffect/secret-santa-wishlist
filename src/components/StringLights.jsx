@@ -1,6 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { motion, useAnimate } from 'motion/react';
 import { LIGHT_COLORS } from '../data/lightColors.js';
+import { playLight } from '../lib/sound.js';
 import { shade, tint } from '../lib/color.js';
 import './StringLights.css';
 
@@ -62,6 +63,7 @@ export default function StringLights() {
   const { wire, bulbs, anchors, height } = useMemo(() => layout(size.width || 1, size.scale), [size]);
 
   const onBulb = (origin) => {
+    playLight((colors[origin] + 1) % LIGHT_COLORS.length);
     setColors((prev) => prev.map((c, i) => (i === origin ? (c + 1) % LIGHT_COLORS.length : c)));
     bulbs.forEach((_, i) => {
       animate(
